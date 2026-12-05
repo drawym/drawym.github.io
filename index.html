@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  文件用途：个人主页（占位版），用于 PayPal「店铺链接」与客户访问入口
+  当前状态：仅包含姓名与联系邮箱，未写任何业务/产品内容，待后续补充
+  需要修改的地方：h1 中的姓名、.meta 中的地点、.mail 中的邮箱
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhaohua Zhuang</title>
+<style>
+  /* 配色变量：暖白纸感底 + 深墨字，极简编辑风 */
+  :root {
+    --ink: #191919;
+    --muted: #8a877f;
+    --line: #e4e1d8;
+    --paper: #fbfaf7;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+  }
+  /* 顶部细竖线：给页面一个视觉锚点 */
+  .stem {
+    width: 1px;
+    height: 64px;
+    background: var(--line);
+    margin-bottom: 44px;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    margin: 0 0 20px;
+    text-align: center;
+  }
+  /* 地点标签：两侧细线 + 拉开字距的英文，兼作分隔 */
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta::before,
+  .meta::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--line);
+  }
+  /* 邮箱链接：极细下划线，hover 时加深 */
+  .mail {
+    display: inline-block;
+    margin-top: 38px;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+    transition: border-color 0.2s ease;
+  }
+  .mail:hover { border-color: var(--ink); }
+  footer {
+    position: absolute;
+    bottom: 32px;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+  <div class="stem"></div>
+
+  <h1>Zhaohua Zhuang</h1>
+
+  <div class="meta">China</div>
+
+  <a class="mail" href="mailto:1748225477@qq.com">1748225477@qq.com</a>
+
+  <footer>2026</footer>
+
+</body>
+</html>
