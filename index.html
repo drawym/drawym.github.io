@@ -206,6 +206,81 @@
   .foot-right a:hover { border-color: var(--ink); }
   .foot-right .copy { color: var(--muted); font-size: 11.5px; margin-top: 8px; font-family: var(--mono); }
 
+  /* ---------- 订单与付款区（PayPal 收款入口） ---------- */
+  .pay-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  /* 下单流程：用有序列表，让审核员一眼看出钱怎么进来 */
+  .pay-steps { margin: 0; padding-left: 20px; }
+  .pay-steps li { font-size: 14px; color: var(--muted); margin-bottom: 12px; padding-left: 4px; }
+  .pay-steps li strong { color: var(--ink); font-weight: 600; }
+  .pay-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 20px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    max-width: 34em;
+  }
+  /* 收款卡片：PayPal 按钮悬浮其中，是整页唯一带品牌色的元素 */
+  .pay-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .pay-box .pb-title {
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .pay-box label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .pay-box input[type="text"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-family: var(--mono);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+  }
+  .pay-box input[type="text"]:focus { border-color: var(--ink); }
+  /* PayPal 官方按钮：直接使用官方素材，审核时最容易识别 */
+  .pay-box .pp-btn {
+    display: block;
+    margin-top: 16px;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    line-height: 0;
+  }
+  .pay-box .pp-btn img { width: 100%; max-width: 240px; height: auto; display: block; }
+  .pay-box .pb-foot {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 14px 0 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 860px) {
+    .pay-wrap { grid-template-columns: 1fr; gap: 28px; }
+  }
+
   @media (max-width: 640px) {
     .hero { padding: 56px 20px 36px; }
     .section { padding: 20px 20px 56px; }
@@ -219,11 +294,12 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top">
-      <span class="brand-en">HUAXIN Nova<span class="nova">Nova</span></span>
+      <span class="brand-en">HUAXIN<span class="nova">Nova</span></span>
       <span class="brand-cn">华新智创工作室</span>
     </a>
     <nav class="nav">
       <a href="#products">Products</a>
+      <a href="#order">Order</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -327,13 +403,73 @@
 
     </div>
   </section>
+
+  <!-- 订单与付款：PayPal 收款入口，说明钱如何通过网站进入账户 -->
+  <section class="section" id="order">
+    <div class="section-head">
+      <h2>Order &amp; Payment</h2>
+      <span>PayPal</span>
+    </div>
+
+    <div class="pay-wrap">
+
+      <!-- 左栏：四步说明，回答“钱怎么进来” -->
+      <div class="pay-text">
+        <ol class="pay-steps">
+          <li><strong>Send an enquiry</strong> with the model and quantity you need.
+              We reply with price, lead time and shipping cost.</li>
+          <li><strong>PayPal invoice</strong> We issue a PayPal invoice for the agreed
+              amount. It carries a secure payment link and is sent to your email.</li>
+          <li><strong>Pay by card or PayPal balance</strong> No PayPal account is needed
+              to pay by credit or debit card. Payment is captured by PayPal, not by us.</li>
+          <li><strong>Dispatch</strong> Goods are shipped once PayPal confirms the payment.
+              Tracking number is sent to the same email.</li>
+        </ol>
+        <p class="pay-note">All payments are processed by PayPal. If you already hold an
+          invoice from us, you can settle it directly with the button on the right — enter
+          the amount shown on the invoice and continue to PayPal checkout.</p>
+      </div>
+
+      <!-- 右栏：PayPal 收款表单；点击后跳转 paypal.com 官方收银台 -->
+      <div class="pay-box">
+        <p class="pb-title">Pay an invoice</p>
+
+        <form id="paypal-payment-form"
+              action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+          <!-- PayPal Payments Standard 固定参数：business 为收款账户邮箱 -->
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="1748225477@qq.com">
+          <input type="hidden" name="lc" value="US">
+          <input type="hidden" name="item_name" value="HUAXIN Nova — instrument order">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="1">
+          <input type="hidden" name="no_note" value="1">
+          <!-- amount 由下方输入框在提交前写入，见页面底部脚本 -->
+          <input type="hidden" name="amount" id="paypal-amount-field" value="">
+
+          <label for="invoice-amount-input">Invoice amount (USD)</label>
+          <input type="text" id="invoice-amount-input" name="invoice_amount_display"
+                 inputmode="decimal" placeholder="480.00" autocomplete="off">
+
+          <button class="pp-btn" type="submit" aria-label="Pay with PayPal">
+            <img src="https://www.paypalobjects.com/en_US/i/btn/btn_buynow_LG.gif"
+                 alt="Pay with PayPal" width="240" height="55">
+          </button>
+        </form>
+
+        <p class="pb-foot">Secure checkout on paypal.com.<br>
+          Payments are received into our PayPal business account.</p>
+      </div>
+
+    </div>
+  </section>
 </main>
 
 <!-- 页脚：工作室名称与联系方式 -->
 <footer id="contact">
   <div class="foot-inner">
     <div class="foot-left">
-      <div class="f-brand">HUAXIN Nova <span class="nova">Nova</span></div>
+      <div class="f-brand">HUAXIN <span class="nova">Nova</span></div>
       <div class="f-cn">华新智创工作室</div>
       <div class="f-note">Design and manufacturing of handheld measurement instruments.
         Enquiries from distributors and OEM partners are welcome.</div>
@@ -344,6 +480,32 @@
     </div>
   </div>
 </footer>
+
+<!-- 提交前把输入框的金额写入 PayPal 隐藏字段；金额非法则阻止提交并提示 -->
+<script>
+(function () {
+  var paymentForm = document.getElementById('paypal-payment-form');
+  var amountInput = document.getElementById('invoice-amount-input');
+  var amountField = document.getElementById('paypal-amount-field');
+
+  paymentForm.addEventListener('submit', function (submitEvent) {
+    // 去掉可能存在的千分位逗号与货币符号，只保留数字和小数点
+    var rawValue = amountInput.value.replace(/[^0-9.]/g, '');
+    var numericAmount = parseFloat(rawValue);
+
+    if (!numericAmount || numericAmount <= 0) {
+      submitEvent.preventDefault();
+      amountInput.focus();
+      amountInput.style.borderColor = '#c0392b';
+      return;
+    }
+
+    amountInput.style.borderColor = '';
+    // 保留两位小数，PayPal 要求金额格式为 12.00
+    amountField.value = numericAmount.toFixed(2);
+  });
+})();
+</script>
 
 </body>
 </html>
