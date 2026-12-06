@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  文件用途：HUAXIN / 华新智创工作室 官方网站首页
+  文件用途：HUAXIN Nova / 华新智创工作室 官方网站首页
   内容：四条产品线（LCR 镊子电桥、亮度计、内阻仪、声级计）展示
   图片来源：assets/ 目录，文件名按产品前缀命名（lcr / lux / ir / slm）
   修改要点：产品参数写在各卡片 .chips 里；配色改 :root 变量；联系方式在页脚
@@ -9,8 +9,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HUAXIN · 华新智创工作室 — Handheld Test Instruments</title>
-<meta name="description" content="HUAXIN designs and manufactures handheld test instruments: LCR tweezers, illuminance meters, battery internal resistance testers and sound level meters.">
+<title>HUAXIN Nova · 华新智创工作室 — Handheld Test Instruments</title>
+<meta name="description" content="HUAXIN Nova designs and manufactures handheld test instruments: LCR tweezers, illuminance meters, battery internal resistance testers and sound level meters.">
 <style>
   /* 配色变量：暖白纸底 + 墨黑正文；界面保持中性，让产品图里的颜色成为唯一亮点 */
   :root {
@@ -56,6 +56,8 @@
   }
   .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
   .brand-en { font-size: 16px; font-weight: 600; letter-spacing: 0.14em; }
+  /* Nova 作为副名：字重收轻、字距略松，与主标形成层级而不抢视线 */
+  .brand-en .nova { font-weight: 400; letter-spacing: 0.02em; margin-left: 0.34em; }
   .brand-cn { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
   .nav a {
     font-size: 13px;
@@ -192,6 +194,7 @@
     align-items: flex-end;
   }
   .foot-left .f-brand { font-size: 15px; font-weight: 600; letter-spacing: 0.12em; }
+  .foot-left .f-brand .nova { font-weight: 400; letter-spacing: 0.02em; }
   .foot-left .f-cn { font-size: 13px; color: var(--muted); }
   .foot-left .f-note { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 26em; }
   .foot-right { font-size: 13px; text-align: right; }
@@ -216,7 +219,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top">
-      <span class="brand-en">HUAXIN</span>
+      <span class="brand-en">HUAXIN<span class="nova">Nova</span></span>
       <span class="brand-cn">华新智创工作室</span>
     </a>
     <nav class="nav">
@@ -330,14 +333,14 @@
 <footer id="contact">
   <div class="foot-inner">
     <div class="foot-left">
-      <div class="f-brand">HUAXIN</div>
+      <div class="f-brand">HUAXIN <span class="nova">Nova</span></div>
       <div class="f-cn">华新智创工作室</div>
       <div class="f-note">Design and manufacturing of handheld measurement instruments.
         Enquiries from distributors and OEM partners are welcome.</div>
     </div>
     <div class="foot-right">
       <a href="mailto:1748225477@qq.com">1748225477@qq.com</a>
-      <div class="copy">© 2026 HUAXIN</div>
+      <div class="copy">© 2026 HUAXIN Nova</div>
     </div>
   </div>
 </footer>
