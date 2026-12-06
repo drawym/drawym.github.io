@@ -1,102 +1,346 @@
 <!DOCTYPE html>
 <!--
-  文件用途：个人主页（占位版），用于 PayPal「店铺链接」与客户访问入口
-  当前状态：仅包含姓名与联系邮箱，未写任何业务/产品内容，待后续补充
-  需要修改的地方：h1 中的姓名、.meta 中的地点、.mail 中的邮箱
+  文件用途：HUAXIN / 华新智创工作室 官方网站首页
+  内容：四条产品线（LCR 镊子电桥、亮度计、内阻仪、声级计）展示
+  图片来源：assets/ 目录，文件名按产品前缀命名（lcr / lux / ir / slm）
+  修改要点：产品参数写在各卡片 .chips 里；配色改 :root 变量；联系方式在页脚
 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zhaohua Zhuang</title>
+<title>HUAXIN · 华新智创工作室 — Handheld Test Instruments</title>
+<meta name="description" content="HUAXIN designs and manufactures handheld test instruments: LCR tweezers, illuminance meters, battery internal resistance testers and sound level meters.">
 <style>
-  /* 配色变量：暖白纸感底 + 深墨字，极简编辑风 */
+  /* 配色变量：暖白纸底 + 墨黑正文；界面保持中性，让产品图里的颜色成为唯一亮点 */
   :root {
-    --ink: #191919;
-    --muted: #8a877f;
-    --line: #e4e1d8;
+    --ink: #111310;
+    --muted: #6b6f66;
+    --line: #e3e1d8;
     --paper: #fbfaf7;
+    --card: #ffffff;
+    --soft: #f2f0e9;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC",
+            "Microsoft YaHei", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-family: var(--sans);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  /* ---------- 顶部导航 ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(251, 250, 247, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+  .brand-en { font-size: 16px; font-weight: 600; letter-spacing: 0.14em; }
+  .brand-cn { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  .nav a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 22px;
+    letter-spacing: 0.02em;
+  }
+  .nav a:hover { color: var(--ink); }
+
+  /* ---------- 首屏 ---------- */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 88px 24px 56px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 22px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 4.6vw, 54px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.16;
+    margin: 0 0 20px;
+    max-width: 15em;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 34em;
+    margin: 0;
+  }
+
+  /* ---------- 产品区 ---------- */
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 24px 80px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-bottom: 28px;
+  }
+  .section-head h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .section-head span { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  /* 产品卡：图片固定 4:3 裁切，保证四张卡片视觉整齐 */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 24px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
   }
-  /* 顶部细竖线：给页面一个视觉锚点 */
-  .stem {
-    width: 1px;
-    height: 64px;
-    background: var(--line);
-    margin-bottom: 44px;
+  .card:hover { border-color: #c9c6ba; transform: translateY(-2px); }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    background: var(--soft);
+    overflow: hidden;
   }
-  h1 {
-    font-size: clamp(32px, 6vw, 52px);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    margin: 0 0 20px;
-    text-align: center;
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
-  /* 地点标签：两侧细线 + 拉开字距的英文，兼作分隔 */
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.22em;
+  .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .card-body .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
   }
-  .meta::before,
-  .meta::after {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: var(--line);
+  .card-body h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
   }
-  /* 邮箱链接：极细下划线，hover 时加深 */
-  .mail {
-    display: inline-block;
-    margin-top: 38px;
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 15px;
-    color: var(--ink);
+  .card-body p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  /* 参数标签 */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .chips span {
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    background: #f6f4ee;
+  }
+  .foot-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 44px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .foot-left .f-brand { font-size: 15px; font-weight: 600; letter-spacing: 0.12em; }
+  .foot-left .f-cn { font-size: 13px; color: var(--muted); }
+  .foot-left .f-note { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 26em; }
+  .foot-right { font-size: 13px; text-align: right; }
+  .foot-right a {
     text-decoration: none;
     border-bottom: 1px solid var(--line);
-    padding-bottom: 4px;
-    transition: border-color 0.2s ease;
+    padding-bottom: 2px;
   }
-  .mail:hover { border-color: var(--ink); }
-  footer {
-    position: absolute;
-    bottom: 32px;
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--muted);
+  .foot-right a:hover { border-color: var(--ink); }
+  .foot-right .copy { color: var(--muted); font-size: 11.5px; margin-top: 8px; font-family: var(--mono); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 56px 20px 36px; }
+    .section { padding: 20px 20px 56px; }
+    .foot-right { text-align: left; }
   }
 </style>
 </head>
 <body>
 
-  <div class="stem"></div>
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-en">HUAXIN</span>
+      <span class="brand-cn">华新智创工作室</span>
+    </a>
+    <nav class="nav">
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <h1>Zhaohua Zhuang</h1>
+<main id="top">
 
-  <div class="meta">China</div>
+  <!-- 首屏文案 -->
+  <section class="hero">
+    <p class="eyebrow">Handheld Test Instruments</p>
+    <h1>Instruments built around the measurement.</h1>
+    <p>We design and manufacture compact test instruments for electronics work —
+       component measurement, light, battery health and sound. Four product lines,
+       one engineering team.</p>
+  </section>
 
-  <a class="mail" href="mailto:1748225477@qq.com">1748225477@qq.com</a>
+  <!-- 产品列表：四条产品线 -->
+  <section class="section" id="products">
+    <div class="section-head">
+      <h2>Products</h2>
+      <span>04 lines</span>
+    </div>
 
-  <footer>2026</footer>
+    <div class="grid">
+
+      <!-- 1. LCR 镊子电桥 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="assets/lcr-2.png" alt="LCR tweezers measuring a toroidal inductor" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">LCR Meter</span>
+          <h3>Smart Tweezers LCR</h3>
+          <p>Component test in tweezers form. Auto ranging across voltage, resistance,
+             capacitance, inductance, diode and continuity.</p>
+          <div class="chips">
+            <span>Auto ranging</span>
+            <span>D / Q / X / Z</span>
+            <span>Rs · Rp · Cs · Cp · Ls · Lp</span>
+            <span>Gold-plated tips</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 亮度计 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="assets/lux-1.png" alt="Handheld illuminance meter with colour display" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">Light</span>
+          <h3>Illuminance Meter</h3>
+          <p>Handheld lux meter with a colour display, auto ranging and on-screen
+             ambient temperature and humidity.</p>
+          <div class="chips">
+            <span>Illuminance (lx)</span>
+            <span>Auto range</span>
+            <span>Colour display</span>
+            <span>Temp &amp; humidity</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 内阻仪 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="assets/ir-1.png" alt="Battery internal resistance tester with four-wire measurement" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">Battery</span>
+          <h3>Internal Resistance Tester</h3>
+          <p>True four-wire 1 kHz AC measurement for cells and packs, with pass/fail
+             sorting and logged history.</p>
+          <div class="chips">
+            <span>4-wire 1 kHz AC</span>
+            <span>0–200 Ω</span>
+            <span>0–±100 V</span>
+            <span>Sorting &amp; export</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 声级计 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="assets/slm-1.png" alt="Handheld sound level meter with wind shield" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">Acoustics</span>
+          <h3>Sound Level Meter</h3>
+          <p>Handheld SPL meter with A/C weighting, fast and slow response, and
+             max/min hold for field checks.</p>
+          <div class="chips">
+            <span>30–130 dB</span>
+            <span>A / C weighting</span>
+            <span>Fast / slow</span>
+            <span>Max / min hold</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<!-- 页脚：工作室名称与联系方式 -->
+<footer id="contact">
+  <div class="foot-inner">
+    <div class="foot-left">
+      <div class="f-brand">HUAXIN</div>
+      <div class="f-cn">华新智创工作室</div>
+      <div class="f-note">Design and manufacturing of handheld measurement instruments.
+        Enquiries from distributors and OEM partners are welcome.</div>
+    </div>
+    <div class="foot-right">
+      <a href="mailto:1748225477@qq.com">1748225477@qq.com</a>
+      <div class="copy">© 2026 HUAXIN</div>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
